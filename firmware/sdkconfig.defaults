@@ -1,0 +1,27 @@
+# Stage F hardening. Read only by [env:esp32dev_secure] (the other environments use the
+# precompiled Arduino core and ignore this file).
+# Flash encryption in DEVELOPMENT mode: the bootloader encrypts the flash on first boot and burns
+# eFuses. Development mode still allows re-flashing over serial (pio run -t upload works with
+# encrypted images). Switch to RELEASE mode only for a final device: it cannot be undone.
+CONFIG_SECURE_FLASH_ENC_ENABLED=y
+CONFIG_SECURE_FLASH_ENCRYPTION_MODE_DEVELOPMENT=y
+
+# NVS encryption: the master key, counter and Wi-Fi password in NVS are encrypted with keys kept in
+# the (flash-encrypted) nvs_keys partition.
+CONFIG_NVS_ENCRYPTION=y
+
+# The bootloader grows with flash encryption, so the partition table moves up.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="stage_f/partitions_encrypted.csv"
+CONFIG_PARTITION_TABLE_FILENAME="stage_f/partitions_encrypted.csv"
+CONFIG_PARTITION_TABLE_OFFSET=0xE000
+
+# Arduino as an ESP-IDF component: Arduino provides app_main() and calls setup()/loop().
+CONFIG_AUTOSTART_ARDUINO=y
+CONFIG_FREERTOS_HZ=1000
+
+# Arduino's NetworkClientSecure (HTTPS to Supabase) only compiles with PSK ciphersuites enabled.
+CONFIG_MBEDTLS_PSK_MODES=y
+CONFIG_MBEDTLS_KEY_EXCHANGE_PSK=y
+CONFIG_MBEDTLS_KEY_EXCHANGE_ECDHE_PSK=y
+CONFIG_MBEDTLS_KEY_EXCHANGE_RSA_PSK=y

@@ -1,0 +1,17 @@
+{
+  "supabase_url": "https://YOURPROJECT.supabase.co",
+  "anon_key": "ANON_KEY",
+  "service_role_key": "",
+
+  "owner_email": "owner@example.com",
+  "owner_password": "owner-password",
+  "device_email": "device@example.com",
+  "device_password": "device-password",
+
+  "device_id": "UUID-from-devices-table",
+  "device_no": 1,
+
+  "keys": { "1": "000102030405060708090a0b0c0d0e0f" },
+  "key_start": {},
+  "key_backup": ""
+}

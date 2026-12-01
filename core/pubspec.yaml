@@ -1,0 +1,10 @@
+name: hummon_core
+description: Speck128/128 CTR + CMAC packets, key derivation, provisioning payloads and replay checks shared by the Flutter app and the attack-test tools.
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.5.0
+
+dev_dependencies:
+  test: ^1.25.0

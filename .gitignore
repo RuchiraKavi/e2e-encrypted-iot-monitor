@@ -1,0 +1,92 @@
+# =============================================================================
+# HumMon .gitignore
+# PUSH source + templates only. Do NOT push secrets, builds, or local junk.
+# =============================================================================
+#
+# DO PUSH (keep these in git):
+#   SETUP_STEPS.md, Encrypted_Humidity_Monitor_Guide.docx
+#   firmware/src/*.cpp, *.h  EXCEPT config.h
+#   firmware/src/config.example.h, platformio.ini, sdkconfig.defaults, stage_f/
+#   core/lib/, core/test/, core/pubspec.*
+#   app/lib/  EXCEPT config.dart
+#   app/lib/config.example.dart, app/pubspec.*, app/android/, app/ios/
+#   supabase/*.sql
+#   tools/bin/, tools/lib/, tools/get_root_ca.js, tools/pubspec.*
+#   tools/config.example.json
+#
+# DO NOT PUSH (ignored below):
+#   real credentials, PlatformIO/Flutter build trees, logs, IDE caches
+# =============================================================================
+
+# --- OS / editors ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# --- Cursor / local agent clutter ---
+.cursor/
+agent-tools/
+agent-transcripts/
+
+# --- Secrets / local credentials (NEVER push) ---
+# Use the *.example.* templates instead, then copy locally.
+firmware/src/config.h
+app/lib/config.dart
+tools/config.json
+*.pem
+*.key
+.env
+.env.*
+!.env.example
+
+# --- Firmware (PlatformIO / ESP-IDF) ---
+firmware/.pio/
+firmware/managed_components/
+firmware/dependencies.lock
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/sdkconfig.esp32dev*
+firmware/sdkconfig.defaults.old
+!firmware/sdkconfig.defaults
+firmware/logs/
+firmware/*.log
+firmware/build/
+
+# --- Flutter / Dart (all packages) ---
+**/.dart_tool/
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/build/
+**/coverage/
+**/*.iml
+**/doc/api/
+.flutter-plugins
+.flutter-plugins-dependencies
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/ios/Flutter/.last_build_id
+app/android/app/debug/
+app/android/app/profile/
+app/android/app/release/
+app/android/.gradle/
+app/android/local.properties
+app/android/**/GeneratedPluginRegistrant.*
+app/*.apk
+app/*.aab
+app/app.*.symbols
+app/app.*.map.json
+
+# --- Node (root-CA helper) ---
+node_modules/
+
+# --- Logs / temp ---
+*.log
+*.tmp
+*.temp
+.cache/

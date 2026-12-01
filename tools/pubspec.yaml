@@ -1,0 +1,12 @@
+name: hummon_tools
+description: Step 8 attack tests and Step 9 measurements for the encrypted humidity monitor (runs on the PC).
+publish_to: none
+version: 1.0.0
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  hummon_core:
+    path: ../core
+  http: ^1.2.0
